@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><title>Q2 Employee Dashboard</title>
+<style>
+body{font-family:sans-serif;max-width:600px;margin:30px auto}
+table{width:100%;border-collapse:collapse}td,th{padding:10px;border-bottom:1px solid #ddd;text-align:left}
+.switch{position:relative;width:46px;height:24px;display:inline-block}
+.switch input{display:none}
+.slider{position:absolute;inset:0;background:#bbb;border-radius:24px;cursor:pointer;transition:.2s}
+.slider::before{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}
+input:checked+.slider{background:#2e9e4f}
+input:checked+.slider::before{transform:translateX(22px)}
+#error{color:#c00;margin:10px 0;min-height:20px}
+.active{color:#2e9e4f}.inactive{color:#888}
+</style></head><body>
+<h2>Employee Status Dashboard</h2>
+<div id="error"></div>
+<table><thead><tr><th>Name</th><th>Status</th><th>Toggle</th></tr></thead><tbody id="rows"></tbody></table>
+<script>
+const API = "http://localhost:3002/employees";
+const rows = document.getElementById("rows"), errBox = document.getElementById("error");
+
+function request(method, url, body, onOk, onFail) {
+  const x = new XMLHttpRequest();
+  x.open(method, url);
+  x.setRequestHeader("Content-Type", "application/json");
+  x.onload = () => (x.status >= 200 && x.status < 300) ? onOk(JSON.parse(x.responseText)) : onFail();
+  x.onerror = onFail;
+  x.send(body ? JSON.stringify(body) : null);
+}
+
+function setLabel(id, status) {
+  const el = document.getElementById("st" + id);
+  el.textContent = status; el.className = status;
+}
+
+function render(list) {
+  rows.innerHTML = list.map(e => `
+    <tr>
+      <td>${e.name}</td>
+      <td id="st${e.id}" class="${e.status}">${e.status}</td>
+      <td><label class="switch">
+        <input type="checkbox" data-id="${e.id}" ${e.status === "active" ? "checked" : ""}>
+        <span class="slider"></span></label></td>
+    </tr>`).join("");
+}
+
+rows.addEventListener("change", ev => {
+  const cb = ev.target, id = cb.dataset.id;
+  const newStatus = cb.checked ? "active" : "inactive";
+  errBox.textContent = "";
+  setLabel(id, newStatus);                                   // instant UI update
+  request("PATCH", `${API}/${id}`, { status: newStatus }, () => {}, () => {
+    cb.checked = !cb.checked;                                // revert
+    setLabel(id, cb.checked ? "active" : "inactive");
+    errBox.textContent = "Failed to update status. Please try again.";
+  });
+});
+
+request("GET", API, null, render, () => errBox.textContent = "Could not load employees.");
+</script></body></html>

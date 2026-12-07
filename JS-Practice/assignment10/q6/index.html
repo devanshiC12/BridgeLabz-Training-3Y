@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><title>Q6 Registration</title>
+<script src="https://cdn.jsdelivr.net/npm/axios@1.7.2/dist/axios.min.js"></script>
+<style>
+body{font-family:sans-serif;max-width:400px;margin:30px auto}
+input{width:100%;padding:10px;margin:6px 0 12px;box-sizing:border-box}
+button{padding:10px 20px}
+#msg{margin-top:14px;font-weight:bold}.err{color:#c00}.ok{color:#2e9e4f}
+</style></head><body>
+<h2>Register</h2>
+<form id="f">
+  <input id="name" placeholder="Full name" required>
+  <input id="email" type="email" placeholder="Email" required>
+  <input id="password" type="password" placeholder="Password" required minlength="4">
+  <button type="submit">Register</button>
+</form>
+<div id="msg"></div>
+<script>
+const API = "http://localhost:3006/users";
+const msg = document.getElementById("msg");
+const show = (t, cls) => { msg.textContent = t; msg.className = cls; };
+
+document.getElementById("f").addEventListener("submit", async e => {
+  e.preventDefault();
+  const user = {
+    name: name.value.trim(),
+    email: email.value.trim().toLowerCase(),
+    password: password.value
+  };
+  try {
+    // 1) duplicate check -> GET /users?email=abc@gmail.com
+    const { data: existing } = await axios.get(API, { params: { email: user.email } });
+    if (existing.length) return show("Email already registered.", "err");
+
+    // 2) create user
+    await axios.post(API, user);
+    show("Registration successful!", "ok");
+    e.target.reset();
+  } catch {
+    show("Something went wrong. Is the server running?", "err");
+  }
+});
+</script></body></html>

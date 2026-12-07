@@ -1,0 +1,8 @@
+{"tasks":[
+{"id":1,"title":"Finish AJAX assignment","priority":"High","completed":false},
+{"id":2,"title":"Buy groceries","priority":"Low","completed":false},
+{"id":3,"title":"Prepare cloud lab report","priority":"Medium","completed":true},
+{"id":4,"title":"Revise JSON Server notes","priority":"Medium","completed":false},
+{"id":5,"title":"Push code to GitHub","priority":"High","completed":true},
+{"id":6,"title":"Clean desk","priority":"Low","completed":true}
+]}

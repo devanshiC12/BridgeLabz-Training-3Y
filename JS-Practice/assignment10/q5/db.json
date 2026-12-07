@@ -1,0 +1,8 @@
+{"timetable":[
+{"id":1,"day":"Monday","subject":"Cloud Computing","faculty":"Dr. Sharma","time":"9:00 - 10:00"},
+{"id":2,"day":"Monday","subject":"Machine Learning","faculty":"Prof. Verma","time":"10:00 - 11:00"},
+{"id":3,"day":"Tuesday","subject":"Web Technologies","faculty":"Dr. Gupta","time":"9:00 - 10:00"},
+{"id":4,"day":"Wednesday","subject":"Data Structures","faculty":"Prof. Singh","time":"11:00 - 12:00"},
+{"id":5,"day":"Thursday","subject":"DBMS","faculty":"Dr. Mehta","time":"10:00 - 11:00"},
+{"id":6,"day":"Friday","subject":"Operating Systems","faculty":"Prof. Joshi","time":"9:00 - 10:00"}
+]}
