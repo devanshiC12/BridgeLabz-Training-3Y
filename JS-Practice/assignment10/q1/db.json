@@ -1,0 +1,8 @@
+{"products":[
+{"id":1,"name":"Wireless Mouse","price":799,"image":"https://picsum.photos/seed/mouse/80"},
+{"id":2,"name":"Mechanical Keyboard","price":2499,"image":"https://picsum.photos/seed/keyboard/80"},
+{"id":3,"name":"Bluetooth Speaker","price":1599,"image":"https://picsum.photos/seed/speaker/80"},
+{"id":4,"name":"USB-C Charger","price":999,"image":"https://picsum.photos/seed/charger/80"},
+{"id":5,"name":"Laptop Stand","price":1199,"image":"https://picsum.photos/seed/stand/80"},
+{"id":6,"name":"Wireless Earbuds","price":1899,"image":"https://picsum.photos/seed/earbuds/80"}
+]}

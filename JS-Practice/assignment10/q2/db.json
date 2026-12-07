@@ -1,0 +1,7 @@
+{"employees":[
+{"id":1,"name":"Aarav Sharma","status":"active"},
+{"id":2,"name":"Priya Verma","status":"inactive"},
+{"id":3,"name":"Rohan Gupta","status":"active"},
+{"id":4,"name":"Sneha Singh","status":"active"},
+{"id":5,"name":"Karan Mehta","status":"inactive"}
+]}
