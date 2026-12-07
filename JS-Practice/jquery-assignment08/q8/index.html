@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Q8 Blog Admin</title><link rel="stylesheet" href="../common.css"><script src="https://code.jquery.com/jquery-3.7.1.min.js"></script></head>
+<body>
+<header><h1>Blog Admin Panel</h1></header>
+<main>
+  <section aria-label="Post actions">
+    <button id="addBtn">Add New Post</button>
+    <button id="featBtn">Prepend Featured Post</button>
+    <button id="removeBtn">Remove Last Post</button>
+  </section>
+  <section aria-label="Tags (click a post to select it first)">
+    <input id="tagText" placeholder="Tag name">
+    <select id="tagPos"><option value="before">before title</option><option value="after">after title</option></select>
+    <button id="tagBtn">Add Tag to Selected Post</button>
+  </section>
+  <section aria-label="Keyword highlight">
+    <input id="keyword" placeholder="Keyword">
+    <button id="hlBtn">Highlight</button><button id="hlClear">Clear</button>
+  </section>
+  <section id="posts" aria-label="Posts">
+    <article class="post"><h3 class="title">Getting Started with jQuery</h3><p>DOM manipulation made easy.</p></article>
+    <article class="post"><h3 class="title">CSS Grid Tips</h3><p>Layout tricks every dev should know.</p></article>
+    <article class="post"><h3 class="title">Intro to Cloud</h3><p>What is IaaS, PaaS and SaaS?</p></article>
+    <article class="post"><h3 class="title">Node.js Basics</h3><p>Server-side JavaScript explained.</p></article>
+    <article class="post"><h3 class="title">Machine Learning Primer</h3><p>Models, data and training.</p></article>
+  </section>
+</main>
+<script src="script.js"></script></body></html>

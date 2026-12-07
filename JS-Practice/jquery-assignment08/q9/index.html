@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Q9 Multi-jQuery Widgets</title><link rel="stylesheet" href="../common.css"></head>
+<body>
+<header><h1>Dashboard Widgets</h1>
+<p id="versions"></p></header>
+<main>
+  <section class="widget" id="carouselWidget" aria-label="Carousel (jQuery 1.x)">
+    <h2>Carousel <small>(jQuery 1.12.4)</small></h2>
+    <div class="slide9">Slide 1 – Welcome</div><div class="slide9">Slide 2 – New Features</div>
+    <div class="slide9">Slide 3 – Pricing</div><div class="slide9">Slide 4 – Reviews</div>
+    <div class="slide9">Slide 5 – Contact</div>
+  </section>
+  <section class="widget" id="modalWidget" aria-label="Notifications (jQuery 3.x)">
+    <h2>Notifications <small>(jQuery 3.7.1)</small></h2>
+    <button id="openModal" data-tip="Opens a popup">Show Notification</button>
+    <button id="settingsBtn" data-tip="Open settings">⚙ Settings</button>
+    <button id="helpBtn" data-tip="Get help">? Help</button>
+  </section>
+  <section class="widget" id="infoWidget" aria-label="Info"><h2>Info Widget</h2><p>Click any widget to mark it active.</p></section>
+</main>
+<div id="modal" role="dialog" aria-modal="true"><div class="box"><h3>🔔 New Notification</h3><p>You have 3 unread messages.</p><button id="closeModal">Close</button></div></div>
+
+<!-- Load v1, immediately move it to $v1 with noConflict(true), THEN load v3 and do the same -->
+<script src="https://code.jquery.com/jquery-1.12.4.min.js"></script>
+<script src="noconflict-v1.js"></script>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="noconflict-v3.js"></script>
+<script src="script.js"></script></body></html>

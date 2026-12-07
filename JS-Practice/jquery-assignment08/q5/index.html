@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Q5 Team Directory</title><link rel="stylesheet" href="../common.css"><script src="https://code.jquery.com/jquery-3.7.1.min.js"></script></head>
+<body>
+<header><h1>Team Directory</h1><p>Click a manager or department. Hover a name for contact info.</p>
+<button id="randomBtn">Pick Random Employee</button></header>
+<main>
+<ul id="directory">
+  <li class="department"><button class="toggle-team">Collapse</button> <h2 class="dept-name">Engineering</h2>
+    <ul class="members">
+      <li class="employee manager" data-id="m1"><span class="name">Asha Rao (Manager)</span><span class="contact">asha@corp.com | 9000000001</span></li>
+      <li class="employee" data-manager="m1"><span class="name">Rohan Gupta</span><span class="contact">rohan@corp.com | 9000000002</span></li>
+      <li class="employee" data-manager="m1"><span class="name">Sneha Singh</span><span class="contact">sneha@corp.com | 9000000003</span></li>
+      <li class="employee" data-manager="m1"><span class="name">Karan Mehta</span><span class="contact">karan@corp.com | 9000000004</span></li>
+    </ul></li>
+  <li class="department"><button class="toggle-team">Collapse</button> <h2 class="dept-name">Marketing</h2>
+    <ul class="members">
+      <li class="employee manager" data-id="m2"><span class="name">Vikram Joshi (Manager)</span><span class="contact">vikram@corp.com | 9000000005</span></li>
+      <li class="employee" data-manager="m2"><span class="name">Priya Verma</span><span class="contact">priya@corp.com | 9000000006</span></li>
+      <li class="employee" data-manager="m2"><span class="name">Neha Kapoor</span><span class="contact">neha@corp.com | 9000000007</span></li>
+    </ul></li>
+</ul>
+</main>
+<script src="script.js"></script></body></html>

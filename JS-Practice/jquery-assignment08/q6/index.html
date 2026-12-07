@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Q6 Event Subscriptions</title><link rel="stylesheet" href="../common.css"><script src="https://code.jquery.com/jquery-3.7.1.min.js"></script></head>
+<body>
+<header><h1>Event Subscription Panel</h1>
+<p>Notifications: <strong id="notifStatus" class="off">Disabled</strong></p></header>
+<main>
+  <section aria-label="Subscription controls">
+    <button id="subscribeBtn">Subscribe</button><button id="unsubscribeBtn">Unsubscribe</button>
+  </section>
+  <section aria-label="Topics">
+    <h2>Topics (click to mark active)</h2>
+    <form id="addForm"><input id="newTopic" placeholder="New topic" required><button type="submit">Add Topic</button></form>
+    <ul id="topics">
+      <li class="topic"><span>Tech Meetups</span><button class="remove">Remove</button></li>
+      <li class="topic"><span>Music Festivals</span><button class="remove">Remove</button></li>
+      <li class="topic"><span>Hackathons</span><button class="remove">Remove</button></li>
+      <li class="topic"><span>Workshops</span><button class="remove">Remove</button></li>
+      <li class="topic"><span>Webinars</span><button class="remove">Remove</button></li>
+    </ul>
+  </section>
+  <section id="messages" aria-live="polite"></section>
+</main>
+<script src="script.js"></script></body></html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Q4 Offer Banners</title><link rel="stylesheet" href="../common.css"><script src="https://code.jquery.com/jquery-3.7.1.min.js"></script></head>
+<body>
+<header><h1>Special Offers</h1></header>
+<main>
+  <section aria-label="Manual controls">
+    <h2>Manual controls</h2>
+    <label for="target">Target banner:</label>
+    <select id="target">
+      <option value="1">Banner 1</option><option value="2">Banner 2</option><option value="3">Banner 3</option>
+      <option value="4">Banner 4</option><option value="5">Banner 5</option>
+    </select>
+    <div>
+      <button data-action="hide">Hide</button><button data-action="show">Show</button>
+      <button data-action="slideUp">Slide Up</button><button data-action="slideDown">Slide Down</button>
+      <button data-action="fadeOut">Fade Out</button><button data-action="fadeIn">Fade In</button>
+    </div>
+    <div id="banner1" class="banner b1">🔥 Flat 50% off on electronics</div>
+    <div id="banner2" class="banner b2">🚚 Free delivery above ₹499</div>
+    <div id="banner3" class="banner b3">🎁 Buy 1 Get 1 on books</div>
+    <div id="banner4" class="banner b4">💳 10% cashback on UPI</div>
+    <div id="banner5" class="banner b5">⭐ Members get early access</div>
+  </section>
+  <section aria-label="Auto-rotating banners">
+    <h2>Auto-rotating (every 5s)</h2>
+    <div class="rotator">
+      <div class="slide banner b1">Winter Sale is Live!</div>
+      <div class="slide banner b2">New Arrivals Just Dropped</div>
+      <div class="slide banner b3">Weekend Mega Deals</div>
+      <div class="slide banner b4">Refer a Friend, Earn ₹200</div>
+      <div class="slide banner b5">Limited Stock – Grab Now</div>
+    </div>
+  </section>
+</main>
+<script src="script.js"></script></body></html>

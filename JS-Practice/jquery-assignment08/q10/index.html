@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Q10 Registration Validation</title><link rel="stylesheet" href="../common.css"><script src="https://code.jquery.com/jquery-3.7.1.min.js"></script></head>
+<body>
+<header><h1>Register</h1></header>
+<main>
+  <form id="regForm" novalidate>
+    <label for="name">Name</label><input id="name" type="text"><span class="error" data-for="name"></span>
+    <label for="email">Email</label><input id="email" type="email"><span class="error" data-for="email"></span>
+    <label for="password">Password (min 8 chars)</label><input id="password" type="password"><span class="error" data-for="password"></span>
+    <button type="submit">Register</button>
+  </form>
+  <p id="success" class="msg" role="status" style="display:none">✅ Registration successful!</p>
+  <p><small>Already-registered emails (demo): aarav@gmail.com, priya@gmail.com, rohan@gmail.com</small></p>
+</main>
+<script src="script.js"></script></body></html>
